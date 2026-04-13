@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nivetha | Freelancer</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI';
+  background: linear-gradient(-45deg, #0f0f1a, #1c1c3c, #2a0050, #000);
+  background-size: 400% 400%;
+  animation: bgMove 10s infinite alternate;
+  color: white;
+}
+
+@keyframes bgMove {
+  0% { background-position: left; }
+  100% { background-position: right; }
+}
+
+/* NAV */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  padding: 15px;
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(12px);
+  background: rgba(0,0,0,0.3);
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: violet;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 120px 20px;
+  animation: fadeIn 2s ease;
+}
+
+.hero h1 {
+  font-size: 45px;
+}
+
+.hero span {
+  color: violet;
+}
+
+.hero p {
+  opacity: 0.8;
+  margin-top: 10px;
+}
+
+/* BUTTON */
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(45deg, violet, purple);
+  color: white;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px violet;
+}
+
+/* SECTION */
+section {
+  padding: 70px 20px;
+  max-width: 900px;
+  margin: auto;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: 1s;
+}
+
+.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* CARD */
+.card {
+  background: rgba(255,255,255,0.05);
+  padding: 25px;
+  border-radius: 20px;
+  margin: 20px 0;
+  backdrop-filter: blur(10px);
+  transition: 0.4s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 25px violet;
+}
+
+/* PROJECT BUTTON */
+.project a button {
+  margin-top: 10px;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  opacity: 0.6;
+}
+
+/* FADE */
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#projects">Projects</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<div class="hero">
+  <h1>Hi, I'm <span>Nivetha</span></h1>
+  <p>I build modern responsive websites for businesses 🚀</p>
+  <br>
+  <button onclick="scrollToContact()">Hire Me</button>
+</div>
+
+<section id="about">
+  <h2>About Me</h2>
+  <div class="card">
+    <p>I am a frontend developer creating modern, responsive and user-friendly websites.</p>
+  </div>
+</section>
+
+<section id="services">
+  <h2>My Services</h2>
+
+  <div class="card">
+    <h3>Website Design</h3>
+    <p>Modern and clean business websites.</p>
+  </div>
+
+  <div class="card">
+    <h3>Login / Signup UI</h3>
+    <p>Attractive and responsive UI design.</p>
+  </div>
+
+  <div class="card">
+    <h3>Landing Pages</h3>
+    <p>High-converting pages for clients.</p>
+  </div>
+
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+
+  <div class="card project">
+    <h3>Modern Login UI</h3>
+    <p>Responsive login page using HTML & CSS.</p>
+    <a href="https://nivethaweb.github.io/login-page-sample-purple-app-/" target="_blank">
+      <button>View Project</button>
+    </a>
+  </div>
+
+</section>
+
+<section>
+  <h2>Why Hire Me</h2>
+  <div class="card">
+    <p>✔ Clean design</p>
+    <p>✔ Fast delivery</p>
+    <p>✔ Affordable price</p>
+    <p>✔ Friendly communication</p>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="card">
+    <p>Email: nivethapriyainfo@gmail.com</p>
+    <p>WhatsApp: +91 9342505149</p>
+    
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Nivetha</p>
+</footer>
+
+<script>
+
+/* SCROLL ANIMATION */
+let sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll", () => {
+  sections.forEach(sec => {
+    let top = window.scrollY;
+    let offset = sec.offsetTop - 300;
+
+    if (top > offset) {
+      sec.classList.add("show");
+    }
+  });
+});
+
+/* BUTTON */
+function scrollToContact() {
+  document.getElementById("contact").scrollIntoView();
+}
+
+</script>
+
+</body>
+</html>
